@@ -1,0 +1,28 @@
+{
+  "name": "se-gh-preview-audit-action",
+  "version": "1.0.0",
+  "description": "Setup Edge PR Preview Site Audit — fast HTTP/HTML audits for preview deployments",
+  "private": true,
+  "license": "MIT",
+  "author": "Setup Edge <support@setupedge.com>",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "esbuild src/index.ts --bundle --platform=node --target=node20 --outfile=dist/index.js --format=cjs && esbuild test/fixture-server.ts --bundle --platform=node --target=node20 --outfile=dist/fixture-server.cjs --format=cjs",
+    "ci:smoke": "node test/ci-smoke.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint:dist": "node scripts/check-dist-fresh.js"
+  },
+  "dependencies": {
+    "@actions/core": "^1.11.1",
+    "@actions/github": "^6.0.1",
+    "cheerio": "^1.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.1",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

@@ -1,0 +1,56 @@
+name: 'Setup Edge PR Preview Site Audit'
+description: >-
+  Fast HTTP/HTML audit for PR preview URLs — SEO, security headers, AI crawler visibility,
+  and broken links. Posts a sticky PR comment and step summary. By Setup Edge.
+author: 'Setup Edge'
+branding:
+  icon: 'search'
+  color: 'blue'
+inputs:
+  url:
+    description: 'Preview or live site URL to audit'
+    required: true
+  github-token:
+    description: 'GitHub token for sticky PR comments'
+    required: false
+    default: ${{ github.token }}
+  comment-on-pr:
+    description: 'Post or update a sticky PR comment when running in a PR context'
+    required: false
+    default: 'true'
+  check-ai-crawlers:
+    description: 'Inspect robots.txt for AI bot rules and llms.txt presence'
+    required: false
+    default: 'true'
+  check-links:
+    description: 'Check up to 30 links on the page for broken 4xx/5xx responses'
+    required: false
+    default: 'true'
+  fail-below-score:
+    description: 'Fail the step if overall score is below this threshold (0 = never fail)'
+    required: false
+    default: '0'
+  fail-on-noindex:
+    description: 'Fail if noindex or Disallow: / for all crawlers is detected'
+    required: false
+    default: 'false'
+  timeout-ms:
+    description: 'Per-request timeout in milliseconds'
+    required: false
+    default: '10000'
+outputs:
+  overall-score:
+    description: 'Weighted overall audit score (0-100)'
+  seo-score:
+    description: 'On-page SEO score (0-100)'
+  ai-score:
+    description: 'AI visibility / GEO score (0-100)'
+  security-score:
+    description: 'HTTP and security headers score (0-100)'
+  issues-count:
+    description: 'Total number of issues found'
+  report-json:
+    description: 'Full audit report as JSON'
+runs:
+  using: 'node20'
+  main: 'dist/index.js'
