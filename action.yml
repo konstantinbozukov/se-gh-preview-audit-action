@@ -1,7 +1,5 @@
 name: 'Setup Edge PR Preview Site Audit'
-description: >-
-  Fast HTTP/HTML audit for PR preview URLs — SEO, security headers, AI crawler visibility,
-  and broken links. Posts a sticky PR comment and step summary. By Setup Edge.
+description: 'Audit PR preview URLs for SEO, security headers, AI crawler access and broken links.'
 author: 'Setup Edge'
 branding:
   icon: 'search'

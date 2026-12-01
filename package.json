@@ -1,6 +1,6 @@
 {
   "name": "se-gh-preview-audit-action",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Setup Edge PR Preview Site Audit — fast HTTP/HTML audits for preview deployments",
   "private": true,
   "license": "MIT",
